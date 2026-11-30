@@ -13,7 +13,7 @@ float3 PS(float4 vpos : SV_Position, float2 texcoord : TexCoord) : SV_Target
 	
 	float luma = dot(color, float3(0.2126, 0.7152, 0.0722));
 	
-	float2 inputPt = BUFFER_PIXEL_SIZE * 2.0;
+	float2 inputPt = BUFFER_PIXEL_SIZE / 2.0;
 	
 	float3 s = 0;
 	

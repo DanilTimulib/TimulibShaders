@@ -33,7 +33,7 @@ float4 Pass1(float2 pos)
 	
 	float luma = dot(color, float3(0.2126, 0.7152, 0.0722));
 	
-	float2 inputPt = GetInputPt() * 2;
+	float2 inputPt = GetInputPt() / 2;
 	
 	float3 s = 0;
 	

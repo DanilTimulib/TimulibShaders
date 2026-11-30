@@ -14,7 +14,7 @@ float4 mainImage(VertData v_in) : TARGET
 	
 	float luma = dot(color, float3(0.2126, 0.7152, 0.0722));
 	
-	float2 inputPt = rcp(uv_size) * 2.0;
+	float2 inputPt = rcp(uv_size) / 2.0;
 	
 	float3 s = 0;
 	
