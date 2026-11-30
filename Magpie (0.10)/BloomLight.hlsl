@@ -28,7 +28,7 @@ float3 Pass1(float2 pos)
 	float3 color = INPUT.SampleLevel(sam, pos, 0).rgb;
 	float luma = dot(color, float3(0.2126, 0.7152, 0.0722));
 	float max_color = max(color.r, max(color.g, color.b));
-	float3 bloom = 1.0 - (1.0 - max_color) * (1.0 - color);
+	float3 bloom = 1.0 - (1.0 - max_color) * (1.0 - saturate(color));
 	bloom /= max(max_color, 0.001);
 	bloom *= color;
 	return lerp(color, bloom, Strength * max(luma, 0.5));
