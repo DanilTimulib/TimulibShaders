@@ -1,3 +1,5 @@
+// Created by Danil Timulib
+
 //!MAGPIE EFFECT
 //!VERSION 3
 //!OUTPUT_WIDTH INPUT_WIDTH
