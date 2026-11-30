@@ -11,7 +11,7 @@ vec4 hook()
 	vec3 color = HOOKED_tex(HOOKED_pos).rgb;
 	float luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
 	float max_color = max(color.r, max(color.g, color.b));
-	vec3 bloom = 1.0 - (1.0 - vec3(max_color)) * (1.0 - color);
+	vec3 bloom = 1.0 - (1.0 - vec3(max_color)) * (1.0 - clamp(color, 0.0, 1.0));
 	bloom /= max(vec3(max_color), 0.001);
 	bloom *= color;
 	return vec4(mix(color, bloom, Strength * max(luma, 0.5)), 1.0);
