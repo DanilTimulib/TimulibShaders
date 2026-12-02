@@ -2,7 +2,7 @@
 
 //!HOOK MAIN
 //!BIND HOOKED
-//!DESC BloomLight
+//!DESC LightLift
 
 #define Strength 1.0
 
