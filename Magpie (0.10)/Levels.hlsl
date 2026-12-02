@@ -50,14 +50,6 @@ float BlackPoint;
 //!STEP 1
 float WhitePoint;
 
-//!PARAMETER
-//!LABEL Vibrance
-//!DEFAULT 1
-//!MIN 0
-//!MAX 1
-//!STEP 0.01
-float Vibrance;
-
 //!TEXTURE
 Texture2D INPUT;
 
@@ -83,19 +75,5 @@ float3 Pass1(float2 pos)
 	float newMax = saturate(max_color * white_point_float - (black_point_float * white_point_float));
 	float scaleMax = newMax / max(max_color, 0.001);
 	color = lerp(color, color * scaleMax, Strength * luma);
-	float3 levelsCol = color;
-
-	luma = dot(color, float3(0.2126, 0.7152, 0.0722));
-	float3 chroma = color - luma;
-	max_color = max(chroma.r, max(chroma.g, chroma.b));
-	float min_color = min(chroma.r, min(chroma.g, chroma.b));
-	float color_saturation = max_color - min_color;
-	max_color = max(color.r, max(color.g, color.b));
-	color = lerp(luma, color, 1.0 + max(Vibrance * (1.0 - color_saturation), 0.0));
-
-	color -= levelsCol;
-	color += max_color;
-	color /= max(max_color, 0.001);
-
-	return max(levelsCol * color, 0.0);
+	return max(color, 0.0);
 }
