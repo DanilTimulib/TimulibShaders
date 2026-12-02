@@ -41,5 +41,5 @@ vec4 hook()
 	float newMax = clamp(max_color * white_point_float - (black_point_float * white_point_float), 0.0, 1.0);
 	float scaleMax = newMax / max(max_color, 0.001);
 	color = mix(color, color * vec3(scaleMax), Strength * luma);
-	return vec4(color, 1.0);
+	return vec4(max(color, 0.0), 1.0);
 }
