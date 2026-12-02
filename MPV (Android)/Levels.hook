@@ -26,7 +26,6 @@
 #define Strength 1.0
 #define BlackPoint 22.0
 #define WhitePoint 228.0
-#define Vibrance 1.0
 
 vec4 hook()
 {
@@ -42,19 +41,5 @@ vec4 hook()
 	float newMax = clamp(max_color * white_point_float - (black_point_float * white_point_float), 0.0, 1.0);
 	float scaleMax = newMax / max(max_color, 0.001);
 	color = mix(color, color * vec3(scaleMax), Strength * luma);
-	vec3 levelsCol = color;
-
-	luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
-	vec3 chroma = color - vec3(luma);
-	max_color = max(chroma.r, max(chroma.g, chroma.b));
-	float min_color = min(chroma.r, min(chroma.g, chroma.b));
-	float color_saturation = max_color - min_color;
-	max_color = max(color.r, max(color.g, color.b));
-	color = mix(vec3(luma), color, 1.0 + max(Vibrance * (1.0 - color_saturation), 0.0));
-
-	color -= levelsCol;
-	color += vec3(max_color);
-	color /= max(vec3(max_color), 0.001);
-
-	return vec4(max(levelsCol * color, 0.0), 1.0);
+	return vec4(color, 1.0);
 }
