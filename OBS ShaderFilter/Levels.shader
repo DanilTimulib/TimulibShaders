@@ -43,14 +43,6 @@ uniform float WhitePoint <
     float step = 1.0;
 > = 228.0;
 
-uniform float Vibrance <
-    string label = "Vibrance";
-    string widget_type = "slider";
-    float minimum = 0.0;
-    float maximum = 1.0;
-    float step = 0.01;
-> = 1.0;
-
 float4 mainImage(VertData v_in) : TARGET
 {
 	float black_point_float = BlackPoint / 255.0;
@@ -65,19 +57,5 @@ float4 mainImage(VertData v_in) : TARGET
 	float newMax = saturate(max_color * white_point_float - (black_point_float * white_point_float));
 	float scaleMax = newMax / max(max_color, 0.001);
 	color = lerp(color, color * scaleMax, Strength * luma);
-	float3 levelsCol = color;
-
-	luma = dot(color, float3(0.2126, 0.7152, 0.0722));
-	float3 chroma = color - luma;
-	max_color = max(chroma.r, max(chroma.g, chroma.b));
-	float min_color = min(chroma.r, min(chroma.g, chroma.b));
-	float color_saturation = max_color - min_color;
-	max_color = max(color.r, max(color.g, color.b));
-	color = lerp(luma, color, 1.0 + max(Vibrance * (1.0 - color_saturation), 0.0));
-
-	color -= levelsCol;
-	color += max_color;
-	color /= max(max_color, 0.001);
-
-	return float4(max(levelsCol * color, 0.0), 1.0);
+	return float4(max(color, 0.0), 1.0);
 }
