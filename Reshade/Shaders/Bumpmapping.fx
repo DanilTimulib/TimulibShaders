@@ -30,7 +30,7 @@ uniform float EMBOSS <
  
 float3 GetWeight(float3 dif1)
 {
-	return lerp(float3(1.0,1.0,1.0), 0.7*max(dif1, 0.3), 0.76);
+	return lerp(float3(1.0,1.0,1.0), max(dif1, 0.3), 0.76);
 }
 
 float3 BUMP(float4 pos : SV_Position, float2 uv : TexCoord) : SV_Target
