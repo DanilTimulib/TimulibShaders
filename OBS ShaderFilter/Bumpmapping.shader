@@ -27,11 +27,6 @@ uniform float EMBOSS <
     float step = 0.01;
 > = 1.0;
 
-float3 GetWeight(float3 dif1)
-{
-	return lerp(float3(1.0,1.0,1.0), max(dif1, 0.3), 0.76);
-}
-
 float4 mainImage(VertData v_in) : TARGET
 {
 	float3 c11 = image.Sample(textureSampler, v_in.uv).rgb;
@@ -53,11 +48,11 @@ float4 mainImage(VertData v_in) : TARGET
 	
 	float scale = sqrt((uv_size.x * uv_size.y) / 2073600.0);
 	
-	float3 w00 = GetWeight(saturate(2.25*abs(c00-c22)/max(c00+c22,0.25)));
-	float3 w01 = GetWeight(saturate(2.25*abs(c01-c21)/max(c01+c21,0.25)));
-	float3 w10 = GetWeight(saturate(2.25*abs(c10-c12)/max(c10+c12,0.25)));
+	float3 w00 = max(saturate(8.25*abs(c00-c22)/max(c00+c22,0.25)),0.3);
+	float3 w01 = max(saturate(8.25*abs(c01-c21)/max(c01+c21,0.25)),0.3);
+	float3 w10 = max(saturate(8.25*abs(c10-c12)/max(c10+c12,0.25)),0.3);
 	
-	float3 b11 = (w00*(c00-c22) + w01*(c01-c21) + w10*(c10-c12));
+	float3 b11 = w00*(c00-c22) + w01*(c01-c21) + w10*(c10-c12);
 	float bumplum = dot(b11, float3(0.2126, 0.7152, 0.0722));
 	bumplum += max_color;
 	bumplum /= max(max_color, 0.001);
