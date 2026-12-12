@@ -26,11 +26,12 @@ float4 MBPS(float4 vpos : SV_Position, float2 texcoord : TexCoord) : SV_Target
 	float luma = dot(curr.rgb, float3(0.2126, 0.7152, 0.0722));
 	luma = abs(luma * 2.0 - 1.0);
 	luma = lerp(0.5, 1.0, luma);
-	float curr_max_color = max(curr.r, max(curr.g, curr.b));
-	float prev_max_color = max(prev.r, max(prev.g, prev.b));
-	prev_max_color = lerp(curr_max_color, prev_max_color, Strength * luma);
-	prev_max_color /= max(curr_max_color, 0.001);
-	return float4(curr.rgb * prev_max_color, curr.a);
+	float max_color = max(curr.r, max(curr.g, curr.b));
+	prev.rgb = lerp(curr.rgb, prev.rgb, Strength * luma);
+	prev.rgb -= curr.rgb;
+	prev.rgb += max_color;
+	prev.rgb /= max(max_color, 0.001);
+	return float4(curr.rgb * prev.rgb, curr.a);
 }
 
 float4 FinalPS(float4 vpos : SV_Position, float2 texcoord : TexCoord) : SV_Target
