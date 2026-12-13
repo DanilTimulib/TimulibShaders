@@ -1,0 +1,73 @@
+/*----------------------------------------------|
+| ::                B-Deband                 :: |
+|-----------------------------------------------|
+| Version: 1.0                                  |
+| Author: Barbatos                              |
+| Edit and Port by Danil Timulib                |
+| License: MIT                                  |
+'----------------------------------------------*/
+
+//!HOOK MAIN
+//!BIND HOOKED
+//!DESC BaBa_Deband
+
+#define Strength 0.76
+#define Radius 12.0
+#define Threshold 0.026
+#define Iterations 1
+
+// 0, 120 and 240 degrees in radians.
+float ANGLE_OFFSETS[3] = float[3](0.0, 2.09439510239, 4.18879020478);
+
+vec2 GetDirection(float base_angle, int iteration)
+{
+    float angle = base_angle + ANGLE_OFFSETS[iteration];
+    vec2 dir = vec2(0.0);
+    dir.y = sin(angle);
+    dir.x = cos(angle);
+    return dir;
+}
+
+vec4 hook()
+{
+    vec3 color = HOOKED_tex(HOOKED_pos).rgb;
+    float max_color = max(color.r, max(color.g, color.b));
+    float luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
+    luma = abs(luma * 2.0 - 1.0);
+    luma = mix(0.5, 1.0, luma);
+    vec3 result = color;
+    
+    vec2 pos = HOOKED_pos * HOOKED_size;
+    float base_angle = fract(dot(pos, vec2(0.754877666, 0.569840296))) * (2.0 * 3.1415927);
+
+    for (int i = 0; i < Iterations; i++)
+    {
+        vec2 dir = GetDirection(base_angle, i);
+        // 0.618034 = golden ratio conjugate.
+        float radius_scale = 1.0 + (float(i) * 0.618034);
+        vec2 offset = dir * (vec2(Radius) * vec2(radius_scale) * HOOKED_pt);
+
+        vec3 s1 = HOOKED_tex(HOOKED_pos + offset).rgb;
+        vec3 s2 = HOOKED_tex(HOOKED_pos - offset).rgb;
+
+        vec3 avg = (s1 + s2) * vec3(0.5);
+        vec3 delta = result - avg;
+        
+        float luma_diff = dot(abs(delta), vec3(0.2126, 0.7152, 0.0722));
+        float chroma_diff = length(delta.gb) * 0.5;
+        float total_diff = luma_diff + chroma_diff;
+
+        float adaptive_threshold = Threshold * (1.0 + float(i) * 0.25);
+        
+        float blend = smoothstep(adaptive_threshold * 0.3, adaptive_threshold * 1.8, total_diff);
+        result = mix(avg, result, blend);
+    }
+    
+    result -= color;
+    result += vec3(max_color);
+    result /= max(vec3(max_color), 0.001);
+    result *= color;
+    result = mix(color, result, Strength * luma);
+        
+    return vec4(clamp(result, 0.0, 1.0), 1.0);
+}
