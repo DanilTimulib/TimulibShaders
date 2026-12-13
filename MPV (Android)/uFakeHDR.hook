@@ -1,0 +1,31 @@
+/*-------------------------------------------------|
+| ::                 uFakeHDR                   :: |
+| Version: 2.0                                     |
+| Author: Barbatos                                 |
+| Edit and Port by Danil Timulib                   |
+| License: CC0                                     |
+'-------------------------------------------------*/
+
+//!HOOK MAIN
+//!BIND HOOKED
+//!DESC uFakeHDR
+
+#define INTENSITY 1.0
+
+vec4 hook()
+{
+    vec3 color = HOOKED_tex(HOOKED_pos).rgb;
+    float luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
+    float adjust = 0.5 * (1.0 + clamp(1.0/luma, 0.002, 2.0));
+    luma = abs(luma * 2.0 - 1.0);
+    luma = mix(1.02, 1.52, luma);
+    vec3 powColor = pow(max(color, 0.0), vec3(1.4));
+    float max_color = max(powColor.r, max(powColor.g, powColor.b));
+    vec3 hdrColor = clamp(powColor * vec3(adjust), 0.0, 1.0);
+    hdrColor -= powColor;
+    hdrColor += vec3(max_color);
+    hdrColor /= max(vec3(max_color), 0.001);
+    color = mix(color, hdrColor * powColor, INTENSITY * luma);
+
+    return vec4(max(color, 0.0), 1.0);
+}
