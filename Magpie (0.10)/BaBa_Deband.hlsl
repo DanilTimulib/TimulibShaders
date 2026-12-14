@@ -14,7 +14,7 @@
 
 //!PARAMETER
 //!LABEL Strength
-//!DEFAULT 0.76
+//!DEFAULT 1
 //!MIN 0
 //!MAX 1
 //!STEP 0.01

@@ -19,7 +19,7 @@ uniform float Strength <
     ui_min = 0.0;
     ui_max = 1.0;
     ui_step = 0.01;
-> = 0.76;
+> = 1.0;
 
 uniform float Radius <
     ui_type = "slider";

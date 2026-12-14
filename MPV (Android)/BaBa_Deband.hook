@@ -11,7 +11,7 @@
 //!BIND HOOKED
 //!DESC BaBa_Deband
 
-#define Strength 0.76
+#define Strength 1.0
 #define Radius 12.0
 #define Threshold 0.026
 #define Iterations 1
