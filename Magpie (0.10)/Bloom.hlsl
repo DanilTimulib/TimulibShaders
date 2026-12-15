@@ -53,7 +53,9 @@ float3 Pass1(float2 pos)
 	blur /= Quality * Directions + 1.0;
 	
 	float max_color = max(color.r, max(color.g, color.b));
-	float3 bloom = 1.0 - (1.0 - max_color) * (1.0 - blur);
+	float3 bloom = 1.0 - (1.0 - color) * (1.0 - blur);
+	bloom -= color;
+	bloom += max_color;
 	bloom /= max(max_color, 0.001);
 	bloom *= color;
 	return lerp(color, bloom, Strength * max(luma, 0.5));
