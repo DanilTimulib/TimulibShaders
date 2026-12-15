@@ -167,22 +167,23 @@ float3 PS_Adaption(float4 pos : SV_Position, float2 texcoord : TEXCOORD) : SV_Ta
 
     float max_color = max(color.x, max(color.y, color.z));
     float luma = dot(color, LumCoeff);
-    luma = abs(luma * 2.0 - 1.0);
-    luma = lerp(0.5, 1.0, luma);
+    float lum = abs(luma * 2.0 - 1.0);
+    lum = lerp(0.5, 1.0, lum);
 
     float avgLumaAdjusted = lerp(avgLuma, 1.4 * avgLuma / (0.4 + avgLuma), fAdp_Equilibrium);
     float delta = 0;
 
-    float curve = fAdp_Strength * 22.2 * luma * pow(abs(avgLumaAdjusted - 0.5), 4.0);
+    float curve = fAdp_Strength * 20.2 * lum * pow(abs(avgLumaAdjusted - 0.5), 4.0);
     if (avgLumaAdjusted < 0.5) {
-        delta = AdaptionDelta(max_color, fAdp_BrightenMidtones, fAdp_BrightenShadows, fAdp_BrightenHighlights);
+        delta = AdaptionDelta(luma, fAdp_BrightenMidtones, fAdp_BrightenShadows, fAdp_BrightenHighlights);
     } else {
-        delta = -AdaptionDelta(max_color, fAdp_DarkenMidtones, fAdp_DarkenShadows, fAdp_DarkenHighlights);
+        delta = -AdaptionDelta(luma, fAdp_DarkenMidtones, fAdp_DarkenShadows, fAdp_DarkenHighlights);
     }
     delta *= curve;
+    delta += max_color;
     delta /= max(max_color, 0.001);
 
-    return color + color * delta;
+    return color * delta;
 }
 
 float PS_StoreAvgLuma(float4 pos : SV_Position, float2 texcoord : TEXCOORD) : SV_Target
