@@ -8,8 +8,8 @@ uniform float Strength <
 	ui_label = "Motion Blur intensity";
 > = 0.52;
 
-texture Tex {Width = BUFFER_WIDTH; Height = BUFFER_HEIGHT; Format = RGBA16F;};
-texture PrevTex {Width = BUFFER_WIDTH; Height = BUFFER_HEIGHT; Format = RGBA16F;};
+texture Tex {Width = BUFFER_WIDTH; Height = BUFFER_HEIGHT; Format = RGBA8F;};
+texture PrevTex {Width = BUFFER_WIDTH; Height = BUFFER_HEIGHT; Format = RGBA8F;};
 
 sampler Sampl {Texture = Tex;};
 sampler PrevSampl {Texture = PrevTex;};

@@ -139,49 +139,49 @@ Texture2D OUTPUT;
 //!TEXTURE
 //!WIDTH 256
 //!HEIGHT 256
-//!FORMAT R16_FLOAT
+//!FORMAT R8_UNORM
 // MipLevel = 0
 Texture2D TexLuma;
 
 //!TEXTURE
 //!WIDTH 128
 //!HEIGHT 128
-//!FORMAT R16_FLOAT
+//!FORMAT R8_UNORM
 // MipLevel = 1
 Texture2D TexLuma1;
 
 //!TEXTURE
 //!WIDTH 64
 //!HEIGHT 64
-//!FORMAT R16_FLOAT
+//!FORMAT R8_UNORM
 // MipLevel = 2
 Texture2D TexLuma2;
 
 //!TEXTURE
 //!WIDTH 32
 //!HEIGHT 32
-//!FORMAT R16_FLOAT
+//!FORMAT R8_UNORM
 // MipLevel = 3
 Texture2D TexLuma3;
 
 //!TEXTURE
 //!WIDTH 16
 //!HEIGHT 16
-//!FORMAT R16_FLOAT
+//!FORMAT R8_UNORM
 // MipLevel = 4
 Texture2D TexLuma4;
 
 //!TEXTURE
 //!WIDTH 8
 //!HEIGHT 8
-//!FORMAT R16_FLOAT
+//!FORMAT R8_UNORM
 // MipLevel = 5
 Texture2D TexLuma5;
 
 //!TEXTURE
 //!WIDTH 4
 //!HEIGHT 4
-//!FORMAT R16_FLOAT
+//!FORMAT R8_UNORM
 // MipLevel = 6
 Texture2D TexLuma6;
 

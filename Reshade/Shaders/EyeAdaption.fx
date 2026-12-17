@@ -126,7 +126,7 @@ uniform float fAdp_DarkenShadows <
 uniform float Frametime < source = "frametime"; >;
 
 //textures and samplers
-texture2D TexLuma { Width = 256; Height = 256; Format = R16F; MipLevels = 7; };
+texture2D TexLuma { Width = 256; Height = 256; Format = R8; MipLevels = 7; };
 texture2D TexAvgLuma { Format = R16F; };
 texture2D TexAvgLumaLast { Format = R16F; };
 
