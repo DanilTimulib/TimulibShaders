@@ -23,15 +23,16 @@ float4 MBPS(float4 vpos : SV_Position, float2 texcoord : TexCoord) : SV_Target
 {	
 	float4 curr = tex2Dlod(ReShade::BackBuffer, float4(texcoord, 0.0, 0.0));
 	float4 prev = tex2Dlod(PrevSampl, float4(texcoord, 0.0, 0.0));
-	float luma = dot(curr.rgb, float3(0.2126, 0.7152, 0.0722));
-	luma = abs(luma * 2.0 - 1.0);
+	float currlum = dot(curr.rgb, float3(0.2126, 0.7152, 0.0722));
+	float prevlum = dot(prev.rgb, float3(0.2126, 0.7152, 0.0722));
+	float luma = abs(currlum * 2.0 - 1.0);
 	luma = lerp(0.5, 1.0, luma);
 	float max_color = max(curr.r, max(curr.g, curr.b));
-	prev.rgb = lerp(curr.rgb, prev.rgb, Strength * luma);
-	prev.rgb -= curr.rgb;
-	prev.rgb += max_color;
-	prev.rgb /= max(max_color, 0.001);
-	return float4(curr.rgb * prev.rgb, curr.a);
+	prevlum = lerp(currlum, prevlum, Strength * luma);
+	prevlum -= currlum;
+	prevlum += max_color;
+	prevlum /= max(max_color, 0.001);
+	return float4(curr.rgb * prevlum, curr.a);
 }
 
 float4 FinalPS(float4 vpos : SV_Position, float2 texcoord : TexCoord) : SV_Target
