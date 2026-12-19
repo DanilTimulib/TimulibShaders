@@ -35,6 +35,7 @@ float4 mainImage(VertData v_in) : TARGET
 	
 	float luma = dot(c11, float3(0.2126, 0.7152, 0.0722));
 	luma = abs(luma * 2.0 - 1.0);
+	float lum = lerp(1.0, 0.5, luma);
 	luma = lerp(0.5, 1.0, luma);
 	
 	float2 inputPt = rcp(uv_size);
@@ -57,7 +58,9 @@ float4 mainImage(VertData v_in) : TARGET
 	bumplum += max_color;
 	bumplum /= max(max_color, 0.001);
 	
-	c11 = clamp(lerp(c11,c11*bumplum,-EMBOSS*2.2*scale*luma),-c11*max(3.2*scale,3.2),c11*max(3.2*scale,3.2));
+	float3 clampContrast = c11*max(3.2*scale*lum,2.0);
+	
+	c11 = clamp(lerp(c11,c11*bumplum,-EMBOSS*2.2*scale*luma),-clampContrast,clampContrast);
 	
 	return float4(max(c11, 0.0), 1.0);
 }

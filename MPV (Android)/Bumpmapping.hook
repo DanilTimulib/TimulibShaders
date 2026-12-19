@@ -32,6 +32,7 @@ vec4 hook() {
     
     float luma = dot(c11, vec3(0.2126, 0.7152, 0.0722));
     luma = abs(luma * 2.0 - 1.0);
+    float lum = mix(1.0, 0.5, luma);
     luma = mix(0.5, 1.0, luma);
     
     vec2 inputPt = HOOKED_pt;
@@ -54,7 +55,9 @@ vec4 hook() {
     bumplum += max_color;
     bumplum /= max(max_color, 0.001);
     
-    c11 = clamp(mix(c11,c11*vec3(bumplum),-EMBOSS*2.2*scale*luma),-c11*max(vec3(3.2*scale),3.2),c11*max(vec3(3.2*scale),3.2));
+    vec3 clampContrast = c11*max(vec3(3.2*scale*lum),2.0);
+    
+    c11 = clamp(mix(c11,c11*vec3(bumplum),-EMBOSS*2.2*scale*luma),-clampContrast,clampContrast);
     
     return vec4(max(c11, 0.0), 1.0);
 }

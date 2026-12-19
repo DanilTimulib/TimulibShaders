@@ -32,11 +32,11 @@ float3 BUMP(float4 pos : SV_Position, float2 uv : TexCoord) : SV_Target
 {
 	// Calculating texel coordinates
 	float2 inv_size = ReShade::PixelSize;	
-
+	
 	float2 dx = float2(inv_size.x,0.0);
 	float2 dy = float2(0.0, inv_size.y);
 	float2 g1 = float2(inv_size.x,inv_size.y);
-		
+	
 	// Reading the texels
 	float3 c00 = tex2Dlod(ReShade::BackBuffer,float4(uv - g1,0.0,0.0)).rgb; 
 	float3 c10 = tex2Dlod(ReShade::BackBuffer,float4(uv - dy,0.0,0.0)).rgb;
@@ -52,8 +52,9 @@ float3 BUMP(float4 pos : SV_Position, float2 uv : TexCoord) : SV_Target
 	
 	float luma = dot(c11, float3(0.2126, 0.7152, 0.0722));
 	luma = abs(luma * 2.0 - 1.0);
+	float lum = lerp(1.0, 0.5, luma);
 	luma = lerp(0.5, 1.0, luma);
-
+	
 	float3 w00 = max(saturate(8.25*abs(c00-c22)/max(c00+c22,0.25)),0.3);
 	float3 w01 = max(saturate(8.25*abs(c01-c21)/max(c01+c21,0.25)),0.3);
 	float3 w10 = max(saturate(8.25*abs(c10-c12)/max(c10+c12,0.25)),0.3);
@@ -62,8 +63,10 @@ float3 BUMP(float4 pos : SV_Position, float2 uv : TexCoord) : SV_Target
 	float bumplum = dot(b11, float3(0.2126, 0.7152, 0.0722));
 	bumplum += max_color;
 	bumplum /= max(max_color, 0.001);
-
-	c11 = clamp(lerp(c11,c11*bumplum,-EMBOSS*2.2*scale*luma),-c11*max(3.2*scale,3.2),c11*max(3.2*scale,3.2));
+	
+	float3 clampContrast = c11*max(3.2*scale*lum,2.0);
+	
+	c11 = clamp(lerp(c11,c11*bumplum,-EMBOSS*2.2*scale*luma),-clampContrast,clampContrast);
 	
 	return max(c11, 0.0);
 }

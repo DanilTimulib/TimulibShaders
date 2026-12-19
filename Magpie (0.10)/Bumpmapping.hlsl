@@ -51,6 +51,7 @@ float3 Pass1(float2 pos)
 	
 	float luma = dot(c11, float3(0.2126, 0.7152, 0.0722));
 	luma = abs(luma * 2 - 1);
+	float lum = lerp(1, 0.5, luma);
 	luma = lerp(0.5, 1, luma);
 	
 	float2 inputPt = GetInputPt();
@@ -74,7 +75,9 @@ float3 Pass1(float2 pos)
 	bumplum += max_color;
 	bumplum /= max(max_color, 0.001);
 	
-	c11 = clamp(lerp(c11,c11*bumplum,-EMBOSS*2.2*scale*luma),-c11*max(3.2*scale,3.2),c11*max(3.2*scale,3.2));
+	float3 clampContrast = c11*max(3.2*scale*lum,2);
+	
+	c11 = clamp(lerp(c11,c11*bumplum,-EMBOSS*2.2*scale*luma),-clampContrast,clampContrast);
 	
 	return max(c11, 0);
 }
