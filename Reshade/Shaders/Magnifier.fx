@@ -45,7 +45,7 @@ uniform float all_amount <
 	ui_step = 0.001;
 	ui_label = "Full Sharpness";
 	ui_tooltip = "Sharpness Intensity Full Screen (Except Magnifier)";
-> = 1.0;
+> = 0.0;
 
 uniform float UI_CircleRadius <
 	ui_type = "drag";
