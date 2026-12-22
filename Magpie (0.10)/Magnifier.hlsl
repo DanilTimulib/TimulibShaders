@@ -72,7 +72,7 @@ float amount;
 //!PARAMETER
 //!LABEL Full Sharpness
 // Sharpness Intensity Full Screen (Except Magnifier)
-//!DEFAULT 1
+//!DEFAULT 0
 //!MIN 0
 //!MAX 1
 //!STEP 0.01
