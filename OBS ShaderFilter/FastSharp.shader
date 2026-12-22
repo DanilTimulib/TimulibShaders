@@ -27,12 +27,7 @@ float4 mainImage(VertData v_in) : TARGET
 	s += image.Sample(textureSampler, v_in.uv + float2( 0.0,  inputPt.y)).rgb;
 	s += image.Sample(textureSampler, v_in.uv + float2( 0.0, -inputPt.y)).rgb;
 	
-	s += image.Sample(textureSampler, v_in.uv + float2( inputPt.x,  inputPt.y)).rgb;
-	s += image.Sample(textureSampler, v_in.uv + float2(-inputPt.x,  inputPt.y)).rgb;
-	s += image.Sample(textureSampler, v_in.uv + float2( inputPt.x, -inputPt.y)).rgb;
-	s += image.Sample(textureSampler, v_in.uv + float2(-inputPt.x, -inputPt.y)).rgb;
-	
-	float3 sharp = color - (s / 8.0);
+	float3 sharp = color - (s / 4.0);
 	
 	float sharplum = dot(sharp, float3(0.2126, 0.7152, 0.0722));
 	

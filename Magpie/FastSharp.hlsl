@@ -44,12 +44,7 @@ float4 Pass1(float2 pos)
 	s += INPUT.SampleLevel(sam, pos + float2( 0,  outputPt.y), 0).rgb;
 	s += INPUT.SampleLevel(sam, pos + float2( 0, -outputPt.y), 0).rgb;
 	
-	s += INPUT.SampleLevel(sam, pos + float2( outputPt.x,  outputPt.y), 0).rgb;
-	s += INPUT.SampleLevel(sam, pos + float2(-outputPt.x,  outputPt.y), 0).rgb;
-	s += INPUT.SampleLevel(sam, pos + float2( outputPt.x, -outputPt.y), 0).rgb;
-	s += INPUT.SampleLevel(sam, pos + float2(-outputPt.x, -outputPt.y), 0).rgb;
-	
-	float3 sharp = color - (s / 8);
+	float3 sharp = color - (s / 4);
 	
 	float sharplum = dot(sharp, float3(0.2126, 0.7152, 0.0722));
 	

@@ -24,12 +24,7 @@ vec4 hook() {
     s += HOOKED_tex(HOOKED_pos + vec2( 0.0,  inputPt.y)).rgb;
     s += HOOKED_tex(HOOKED_pos + vec2( 0.0, -inputPt.y)).rgb;
     
-    s += HOOKED_tex(HOOKED_pos + vec2( inputPt.x,  inputPt.y)).rgb;
-    s += HOOKED_tex(HOOKED_pos + vec2(-inputPt.x,  inputPt.y)).rgb;
-    s += HOOKED_tex(HOOKED_pos + vec2( inputPt.x, -inputPt.y)).rgb;
-    s += HOOKED_tex(HOOKED_pos + vec2(-inputPt.x, -inputPt.y)).rgb;
-    
-    vec3 sharp = color - (s / 8.0);
+    vec3 sharp = color - (s / 4.0);
     
     float sharplum = dot(sharp, vec3(0.2126, 0.7152, 0.0722));
     
