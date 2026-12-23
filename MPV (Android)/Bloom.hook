@@ -6,6 +6,7 @@
 //!DESC Bloom
 
 #define Strength 1.0
+#define Threshold 0.12
 
 vec4 hook()
 {	
@@ -17,7 +18,7 @@ vec4 hook()
 	
 	// GAUSSIAN BLUR SETTINGS {{{
 	float Directions = 10.0; // BLUR DIRECTIONS (Default 16.0 - More is better but slower)
-	float Quality = 2.0; // BLUR QUALITY (Default 3.0 - More is better but slower)
+	float Quality = 1.0; // BLUR QUALITY (Default 3.0 - More is better but slower)
 	float Size = 8.0; // BLUR SIZE (Radius)
 	// GAUSSIAN BLUR SETTINGS }}}
 	
@@ -34,6 +35,8 @@ vec4 hook()
 	}
 	
 	blur /= vec3(Quality * Directions + 1.0);
+	
+	blur = max(blur - vec3(Threshold), 0.0);
 	
 	float max_color = max(color.r, max(color.g, color.b));
 	vec3 bloom = 1.0 - (1.0 - color) * (1.0 - blur);

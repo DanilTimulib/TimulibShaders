@@ -8,6 +8,11 @@ uniform float Strength <
 	ui_min = 0.0; ui_max = 1.0;
 > = 1.0;
 
+uniform float Threshold <
+	ui_type = "slider";
+	ui_min = 0.0; ui_max = 1.0;
+> = 0.12;
+
 float3 PS(float4 vpos : SV_Position, float2 texcoord : TexCoord) : SV_Target
 {	
 	float3 color = tex2Dlod(ReShade::BackBuffer, float4(texcoord, 0.0, 0.0)).rgb;
@@ -18,7 +23,7 @@ float3 PS(float4 vpos : SV_Position, float2 texcoord : TexCoord) : SV_Target
 	
 	// GAUSSIAN BLUR SETTINGS {{{
 	float Directions = 10.0; // BLUR DIRECTIONS (Default 16.0 - More is better but slower)
-	float Quality = 2.0; // BLUR QUALITY (Default 3.0 - More is better but slower)
+	float Quality = 1.0; // BLUR QUALITY (Default 3.0 - More is better but slower)
 	float Size = 8.0; // BLUR SIZE (Radius)
 	// GAUSSIAN BLUR SETTINGS }}}
 	
@@ -35,6 +40,8 @@ float3 PS(float4 vpos : SV_Position, float2 texcoord : TexCoord) : SV_Target
 	}
 	
 	blur /= Quality * Directions + 1.0;
+	
+	blur = max(blur - Threshold, 0.0);
 	
 	float max_color = max(color.r, max(color.g, color.b));
 	float3 bloom = 1.0 - (1.0 - color) * (1.0 - blur);
