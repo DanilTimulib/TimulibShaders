@@ -19,14 +19,19 @@ float3 PS(float4 vpos : SV_Position, float2 texcoord : TexCoord) : SV_Target
 	
 	float2 inputPt = BUFFER_PIXEL_SIZE;
 	
-	float3 s = 0;
+	float3 s = color;
 	
 	s += tex2Dlod(ReShade::BackBuffer, float4(texcoord + float2( inputPt.x,  0.0), 0.0, 0.0)).rgb;
 	s += tex2Dlod(ReShade::BackBuffer, float4(texcoord + float2(-inputPt.x,  0.0), 0.0, 0.0)).rgb;
 	s += tex2Dlod(ReShade::BackBuffer, float4(texcoord + float2( 0.0,  inputPt.y), 0.0, 0.0)).rgb;
 	s += tex2Dlod(ReShade::BackBuffer, float4(texcoord + float2( 0.0, -inputPt.y), 0.0, 0.0)).rgb;
 	
-	float3 sharp = color - (s / 4.0);
+	s += tex2Dlod(ReShade::BackBuffer, float4(texcoord + float2( inputPt.x,  inputPt.y), 0.0, 0.0)).rgb;
+	s += tex2Dlod(ReShade::BackBuffer, float4(texcoord + float2(-inputPt.x,  inputPt.y), 0.0, 0.0)).rgb;
+	s += tex2Dlod(ReShade::BackBuffer, float4(texcoord + float2( inputPt.x, -inputPt.y), 0.0, 0.0)).rgb;
+	s += tex2Dlod(ReShade::BackBuffer, float4(texcoord + float2(-inputPt.x, -inputPt.y), 0.0, 0.0)).rgb;
+	
+	float3 sharp = color - (s / 9.0);
 	
 	float sharplum = dot(sharp, float3(0.2126, 0.7152, 0.0722));
 	
