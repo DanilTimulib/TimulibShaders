@@ -15,7 +15,7 @@ uniform float Threshold <
     float minimum = 0.0;
     float maximum = 1.0;
     float step = 0.01;
-> = 0.12;
+> = 0.0;
 
 float4 mainImage(VertData v_in) : TARGET
 {
@@ -27,7 +27,7 @@ float4 mainImage(VertData v_in) : TARGET
 	
 	// GAUSSIAN BLUR SETTINGS {{{
 	float Directions = 10.0; // BLUR DIRECTIONS (Default 16.0 - More is better but slower)
-	float Quality = 1.0; // BLUR QUALITY (Default 3.0 - More is better but slower)
+	float Quality = 2.0; // BLUR QUALITY (Default 3.0 - More is better but slower)
 	float Size = 8.0; // BLUR SIZE (Radius)
 	// GAUSSIAN BLUR SETTINGS }}}
 	
