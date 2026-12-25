@@ -14,7 +14,7 @@ float Strength;
 
 //!PARAMETER
 //!LABEL Threshold
-//!DEFAULT 0.12
+//!DEFAULT 0.06
 //!MIN 0
 //!MAX 1
 //!STEP 0.01
@@ -47,7 +47,7 @@ float4 Pass1(float2 pos)
 	// GAUSSIAN BLUR SETTINGS {{{
 	float Directions = 10.0; // BLUR DIRECTIONS (Default 16.0 - More is better but slower)
 	float Quality = 1.0; // BLUR QUALITY (Default 3.0 - More is better but slower)
-	float Size = 8.0; // BLUR SIZE (Radius)
+	float Size = 5.2; // BLUR SIZE (Radius)
 	// GAUSSIAN BLUR SETTINGS }}}
 	
 	float2 Radius = Size/GetInputSize();
