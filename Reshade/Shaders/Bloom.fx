@@ -24,7 +24,7 @@ float3 PS(float4 vpos : SV_Position, float2 texcoord : TexCoord) : SV_Target
 	// GAUSSIAN BLUR SETTINGS {{{
 	float Directions = 10.0; // BLUR DIRECTIONS (Default 16.0 - More is better but slower)
 	float Quality = 1.0; // BLUR QUALITY (Default 3.0 - More is better but slower)
-	float Size = 5.2; // BLUR SIZE (Radius)
+	float Size = 5.6; // BLUR SIZE (Radius)
 	// GAUSSIAN BLUR SETTINGS }}}
 	
 	float2 Radius = Size/BUFFER_SCREEN_SIZE;

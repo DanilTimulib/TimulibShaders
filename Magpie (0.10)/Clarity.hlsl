@@ -39,7 +39,7 @@ float3 Pass1(float2 pos)
 	// GAUSSIAN BLUR SETTINGS {{{
 	float Directions = 10.0; // BLUR DIRECTIONS (Default 16.0 - More is better but slower)
 	float Quality = 1.0; // BLUR QUALITY (Default 3.0 - More is better but slower)
-	float Size = 5.2; // BLUR SIZE (Radius)
+	float Size = 5.6; // BLUR SIZE (Radius)
 	// GAUSSIAN BLUR SETTINGS }}}
 	
 	float2 Radius = Size/GetInputSize();
