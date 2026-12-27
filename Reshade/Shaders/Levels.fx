@@ -56,7 +56,7 @@ float3 LevelsPass(float4 vpos : SV_Position, float2 texcoord : TexCoord) : SV_Ta
 	float newMax = saturate(max_color * white_point_float - (black_point_float * white_point_float));
 	float scaleMax = newMax / max(max_color, 0.001);
 	color = lerp(color, color * scaleMax, Strength * luma);
-	return max(color, 1.0);
+	return max(color, 0.0);
 }
 
 technique Levels
