@@ -42,6 +42,13 @@ float3 PS(float4 vpos : SV_Position, float2 texcoord : TexCoord) : SV_Target
 	float blurLum = dot(blur, float3(0.2126, 0.7152, 0.0722));
 	float max_color = max(color.r, max(color.g, color.b));
 	
+	float black_point_float = 22.0 / 255.0;
+	float white_point_float = 228.0 / 255.0;
+	white_point_float = max(rcp(white_point_float - black_point_float), 0.001);
+	float Level = saturate(max_color * white_point_float - (black_point_float * white_point_float));
+	Level /= max(max_color, 0.001);
+	luma = lerp(luma, luma * Level, lum);
+	
 	float Clarity = (0.5 + luma - blurLum);
 	Clarity = lerp(2*Clarity + luma*(1-2*Clarity), 2*(1-Clarity)+(2*Clarity-1)*rsqrt(luma), luma > blurLum);
 	color *= Clarity;
