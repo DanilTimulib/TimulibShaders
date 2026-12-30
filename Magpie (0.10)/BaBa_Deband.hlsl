@@ -30,7 +30,7 @@ float Radius;
 
 //!PARAMETER
 //!LABEL Threshold
-//!DEFAULT 0.026
+//!DEFAULT 0.032
 //!MIN 0.001
 //!MAX 0.1
 //!STEP 0.001
@@ -96,7 +96,7 @@ float3 Pass1(float2 uv)
         float chroma_diff = length(delta.gb) * 0.5;
         float total_diff = luma_diff + chroma_diff;
 
-        float adaptive_threshold = Threshold * (1.0 + float(i) * 0.25);
+        float adaptive_threshold = Threshold * luma * (1.0 + float(i) * 0.25);
         
         float blend = smoothstep(adaptive_threshold * 0.3, adaptive_threshold * 1.8, total_diff);
         result = lerp(avg, result, blend);
@@ -106,7 +106,7 @@ float3 Pass1(float2 uv)
     result += max_color;
     result /= max(max_color, 0.001);
     result *= color;
-    result = lerp(color, result, Strength * luma);
+    result = lerp(color, result, Strength);
         
     return saturate(result);
 }

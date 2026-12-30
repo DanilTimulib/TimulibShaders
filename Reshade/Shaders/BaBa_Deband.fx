@@ -35,7 +35,7 @@ uniform float Threshold <
     ui_min = 0.001;
     ui_max = 0.10;
     ui_step = 0.0001;
-> = 0.026;
+> = 0.032;
 
 uniform int Iterations <
     ui_type = "slider";
@@ -92,7 +92,7 @@ float3 MainPS(float4 pos : SV_Position, float2 uv : TEXCOORD) : SV_Target
         float chroma_diff = length(delta.gb) * 0.5;
         float total_diff = luma_diff + chroma_diff;
 
-        float adaptive_threshold = Threshold * (1.0 + float(i) * 0.25);
+        float adaptive_threshold = Threshold * luma * (1.0 + float(i) * 0.25);
         
         float blend = smoothstep(adaptive_threshold * 0.3, adaptive_threshold * 1.8, total_diff);
         result = lerp(avg, result, blend);
@@ -102,7 +102,7 @@ float3 MainPS(float4 pos : SV_Position, float2 uv : TEXCOORD) : SV_Target
     result += max_color;
     result /= max(max_color, 0.001);
     result *= color;
-    result = lerp(color, result, Strength * luma);
+    result = lerp(color, result, Strength);
         
     return saturate(result);
 }

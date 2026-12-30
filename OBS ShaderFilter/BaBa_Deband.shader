@@ -29,7 +29,7 @@ uniform float Threshold <
     float minimum = 0.001;
     float maximum = 0.1;
     float step = 0.0001;
-> = 0.026;
+> = 0.032;
 
 uniform int Iterations <
     string label = "Quality Iterations";
@@ -86,7 +86,7 @@ float4 mainImage(VertData v_in) : TARGET
         float chroma_diff = length(delta.gb) * 0.5;
         float total_diff = luma_diff + chroma_diff;
 
-        float adaptive_threshold = Threshold * (1.0 + float(i) * 0.25);
+        float adaptive_threshold = Threshold * luma * (1.0 + float(i) * 0.25);
         
         float blend = smoothstep(adaptive_threshold * 0.3, adaptive_threshold * 1.8, total_diff);
         result = lerp(avg, result, blend);
@@ -96,7 +96,7 @@ float4 mainImage(VertData v_in) : TARGET
     result += max_color;
     result /= max(max_color, 0.001);
     result *= color;
-    result = lerp(color, result, Strength * luma);
+    result = lerp(color, result, Strength);
         
     return float4(saturate(result), 1.0);
 }

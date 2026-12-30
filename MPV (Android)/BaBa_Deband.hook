@@ -13,7 +13,7 @@
 
 #define Strength 1.0
 #define Radius 12.0
-#define Threshold 0.026
+#define Threshold 0.032
 #define Iterations 1
 
 // 0, 120 and 240 degrees in radians.
@@ -57,7 +57,7 @@ vec4 hook()
         float chroma_diff = length(delta.gb) * 0.5;
         float total_diff = luma_diff + chroma_diff;
 
-        float adaptive_threshold = Threshold * (1.0 + float(i) * 0.25);
+        float adaptive_threshold = Threshold * luma * (1.0 + float(i) * 0.25);
         
         float blend = smoothstep(adaptive_threshold * 0.3, adaptive_threshold * 1.8, total_diff);
         result = mix(avg, result, blend);
@@ -67,7 +67,7 @@ vec4 hook()
     result += vec3(max_color);
     result /= max(vec3(max_color), 0.001);
     result *= color;
-    result = mix(color, result, Strength * luma);
+    result = mix(color, result, Strength);
         
     return vec4(clamp(result, 0.0, 1.0), 1.0);
 }
