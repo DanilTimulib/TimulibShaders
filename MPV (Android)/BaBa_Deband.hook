@@ -31,7 +31,6 @@ vec2 GetDirection(float base_angle, int iteration)
 vec4 hook()
 {
     vec3 color = HOOKED_tex(HOOKED_pos).rgb;
-    float max_color = max(color.r, max(color.g, color.b));
     float luma = dot(color, vec3(0.2126, 0.7152, 0.0722));
     luma = abs(luma * 2.0 - 1.0);
     luma = mix(0.5, 1.0, luma);
@@ -63,10 +62,6 @@ vec4 hook()
         result = mix(avg, result, blend);
     }
     
-    result -= color;
-    result += vec3(max_color);
-    result /= max(vec3(max_color), 0.001);
-    result *= color;
     result = mix(color, result, Strength);
         
     return vec4(clamp(result, 0.0, 1.0), 1.0);
