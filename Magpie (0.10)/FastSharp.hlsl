@@ -2,6 +2,8 @@
 
 //!MAGPIE EFFECT
 //!VERSION 3
+//!OUTPUT_WIDTH INPUT_WIDTH
+//!OUTPUT_HEIGHT INPUT_HEIGHT
 
 //!PARAMETER
 //!LABEL Sharpness intensity
@@ -15,7 +17,7 @@ float amount;
 Texture2D INPUT;
 
 //!SAMPLER
-//!FILTER LINEAR
+//!FILTER POINT
 SamplerState sam;
 
 //!PASS 1
