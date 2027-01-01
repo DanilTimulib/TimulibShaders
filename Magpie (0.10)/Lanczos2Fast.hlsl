@@ -35,13 +35,10 @@ SamplerState sam;
 float3 Pass1(float2 pos)
 {
     // Scale constants
-    float4 scale = float4(
-        1.0 / GetOutputSize(),
-        GetOutputSize() / GetOutputSize()
-    );
+    float2 scale = GetInputPt();
     
     // Source position in fractions of a texel
-    float2 src_pos = scale.zw * pos * GetOutputSize();
+    float2 src_pos = pos * GetInputSize();
     // Source bottom left texel centre
     float2 src_centre = floor(src_pos - 0.5) + 0.5;
     // f is position. f.x runs left to right, y bottom to top, z right to left, w top to bottom
@@ -56,9 +53,9 @@ float3 Pass1(float2 pos)
     float2 w12 = w1_2.xy + w1_2.zw;
     float4 wedge = l2_w1_o3.xyzw * w12.yxyx;
     // Calculate texture read positions. tc12 uses bilinear interpolation to do 4 reads in 1.
-    float2 tc12 = scale.xy * (src_centre + w1_2.zw / w12);
-    float2 tc0 = scale.xy * (src_centre - 1.0);
-    float2 tc3 = scale.xy * (src_centre + 2.0);
+    float2 tc12 = scale * (src_centre + w1_2.zw / w12);
+    float2 tc0 = scale * (src_centre - 1.0);
+    float2 tc3 = scale * (src_centre + 2.0);
     // Sharpening adjustment
     // Thanks mad_gooze for the normalization fix.
     float sum = wedge.x + wedge.y + wedge.z + wedge.w + w12.x * w12.y;    
