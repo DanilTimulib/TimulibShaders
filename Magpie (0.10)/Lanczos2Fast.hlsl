@@ -57,8 +57,8 @@ float3 Pass1(float2 pos)
     float4 wedge = l2_w1_o3.xyzw * w12.yxyx;
     // Calculate texture read positions. tc12 uses bilinear interpolation to do 4 reads in 1.
     float2 tc12 = scale.xy * (src_centre + w1_2.zw / w12);
-    float2 tc0 = scale.xy * (src_centre - 1.);
-    float2 tc3 = scale.xy * (src_centre + 2.);
+    float2 tc0 = scale.xy * (src_centre - 1.0);
+    float2 tc3 = scale.xy * (src_centre + 2.0);
     // Sharpening adjustment
     // Thanks mad_gooze for the normalization fix.
     float sum = wedge.x + wedge.y + wedge.z + wedge.w + w12.x * w12.y;    
