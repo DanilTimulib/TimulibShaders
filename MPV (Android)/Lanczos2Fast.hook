@@ -18,17 +18,20 @@ Antialiasing
 * than the references above.
 */
 
-//!HOOK MAIN
+//!HOOK OUTPUT
 //!BIND HOOKED
 //!DESC Lanczos2Fast
 
 vec4 hook()
 {
     // Scale constants
-    vec2 scale = HOOKED_pt;
+    vec4 scale = vec4(
+        1.0 / input_size,
+        input_size / HOOKED_size
+    );
     
     // Source position in fractions of a texel
-    vec2 src_pos = HOOKED_pos * HOOKED_size;
+    vec2 src_pos = scale.zw * HOOKED_pos * HOOKED_size;
     // Source bottom left texel centre
     vec2 src_centre = floor(src_pos - 0.5) + 0.5;
     // f is position. f.x runs left to right, y bottom to top, z right to left, w top to bottom
@@ -43,9 +46,9 @@ vec4 hook()
     vec2 w12 = w1_2.xy + w1_2.zw;
     vec4 wedge = l2_w1_o3.xyzw * w12.yxyx;
     // Calculate texture read positions. tc12 uses bilinear interpolation to do 4 reads in 1.
-    vec2 tc12 = scale * (src_centre + w1_2.zw / w12);
-    vec2 tc0 = scale * (src_centre - 1.0);
-    vec2 tc3 = scale * (src_centre + 2.0);
+    vec2 tc12 = scale.xy * (src_centre + w1_2.zw / w12);
+    vec2 tc0 = scale.xy * (src_centre - 1.0);
+    vec2 tc3 = scale.xy * (src_centre + 2.0);
     // Sharpening adjustment
     // Thanks mad_gooze for the normalization fix.
     float sum = wedge.x + wedge.y + wedge.z + wedge.w + w12.x * w12.y;    
